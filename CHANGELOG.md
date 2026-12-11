@@ -15,6 +15,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 - Fetch the `time` stream for the normalized-power calculation when `watts` is requested without it, and leave the time stream out of the response unless the caller asked for it, so `normalized_power` is available without changing the shape that was requested (#99).
 
+### Removed
+- Remove the `get-segment-leaderboard` tool. Strava removed the `segments/{id}/leaderboard` endpoint from its public API, and its API policy does not allow showing other athletes' data, so the tool failed for every app. To see your own efforts on a segment, use `list-segment-efforts` (#95).
+
 ## 1.5.0 - 2026-12-07
 
 ### Added

@@ -307,11 +307,13 @@ Each tool tells your MCP client whether it only reads data. A few tools change s
 |------------------|--------------|
 | "Show my starred segments" | Your favorite segments |
 | "Find segments near [location]" | Discover popular segments |
-| "Get details on segment 12345" | Segment info and leaderboard |
+| "Get details on segment 12345" | Distance, grade, elevation and effort counts |
 | "Star this segment" | Save to favorites |
 | "Show my efforts on [segment]" | Your attempts on a segment |
 
 > **Note:** Since September 1, 2026, Strava only serves segment exploration ("Find segments near [location]", the `explore-segments` tool) to apps with [Extended Access](https://developers.strava.com/). For other apps the tool returns a message saying so instead of a raw API error.
+
+Segment leaderboards are not available: Strava removed the leaderboard endpoint from its public API, and its API policy does not allow showing other athletes' data.
 
 ### Routes
 
@@ -441,7 +443,7 @@ The compact format includes comprehensive metadata (units, descriptions, statist
 
 ### API Reference
 
-The server implements the Model Context Protocol (MCP) and exposes 30 tools for Strava API v3. See the source code in `src/tools/` for implementation details.
+The server implements the Model Context Protocol (MCP) and exposes 29 tools for Strava API v3. See the source code in `src/tools/` for implementation details.
 
 </details>
 

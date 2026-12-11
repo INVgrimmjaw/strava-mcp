@@ -33,7 +33,6 @@ import { getActivityKudoersTool } from './tools/getActivityKudoers.js';
 import { getGearTool } from './tools/getGear.js';
 import { getServerVersionTool } from "./tools/getServerVersion.js";
 import { connectStravaTool, disconnectStravaTool, checkStravaConnectionTool } from './tools/connectStrava.js';
-import { getSegmentLeaderboardTool } from './tools/getSegmentLeaderboard.js';
 import { updateAthleteWeightTool } from "./tools/updateAthleteWeight.js";
 import { getActivityCommentsTool } from './tools/getActivityComments.js';
 import { loadConfig } from './config.js';
@@ -293,15 +292,6 @@ server.tool(
     {},
     READ_ONLY_STRAVA_TOOL,
     checkStravaConnectionTool.execute
-);
-
-// --- Register segment leaderboard tool ---
-server.tool(
-    getSegmentLeaderboardTool.name,
-    getSegmentLeaderboardTool.description,
-    getSegmentLeaderboardTool.inputSchema?.shape ?? {},
-    READ_ONLY_STRAVA_TOOL,
-    getSegmentLeaderboardTool.execute
 );
 
 // --- Register update-athlete-weight tool ---
